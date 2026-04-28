@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samia 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:linear-gradient(120deg,#ff9ecf,#ffe3f1,#ffc2df,#fff0f7);
+  background-size:300% 300%;
+  animation:bgMove 8s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  width:90%;
+  max-width:500px;
+  padding:38px 25px;
+  text-align:center;
+  border-radius:38px;
+  background:rgba(255,255,255,.84);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 80px rgba(255,57,140,.35);
+  position:relative;
+  z-index:5;
+}
+
+.teddy{
+  font-size:120px;
+  animation:jump 2s infinite;
+}
+
+@keyframes jump{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+h1{
+  color:#ff177d;
+  font-size:32px;
+  margin:15px 0;
+}
+
+.name{
+  font-size:26px;
+  color:#ff0066;
+  font-weight:bold;
+  height:35px;
+}
+
+.cursor{animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+
+.buttons{
+  height:90px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+}
+
+button{
+  border:none;
+  padding:14px 34px;
+  border-radius:35px;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#ff2f86,#ff8ac8);
+  color:white;
+  box-shadow:0 10px 25px rgba(255,47,134,.4);
+}
+
+#yesBtn:hover{transform:scale(1.15)}
+
+#noBtn{
+  position:absolute;
+  background:white;
+  color:#ff2f86;
+  border:2px solid #ff8ac8;
+}
+
+#noBtn.run{
+  transform:rotate(20deg) scale(.85);
+}
+
+#message{
+  margin-top:20px;
+  font-size:25px;
+  color:#ff0066;
+  font-weight:bold;
+  line-height:1.6;
+  opacity:0;
+  transform:scale(.6);
+  transition:.6s ease;
+}
+
+#message.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+#smallMsg{
+  margin-top:16px;
+  font-size:30px;
+  font-weight:900;
+  color:#ff0055;
+  opacity:0;
+  transform:scale(.4);
+  transition:.5s;
+  text-shadow:0 0 18px rgba(255,0,100,.45);
+}
+
+#smallMsg.show{
+  opacity:1;
+  transform:scale(1.15);
+  animation:popBosa .9s ease;
+}
+
+@keyframes popBosa{
+  0%{transform:scale(.2)}
+  60%{transform:scale(1.35)}
+  100%{transform:scale(1.15)}
+}
+
+.hide{display:none}
+
+.float{
+  position:absolute;
+  pointer-events:none;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(110vh);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  width:10px;
+  height:16px;
+  z-index:99;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.kiss{
+  position:fixed;
+  font-size:55px;
+  z-index:120;
+  pointer-events:none;
+  animation:kissFly 2s ease-out forwards;
+}
+
+@keyframes kissFly{
+  0%{opacity:1;transform:translate(0,0) scale(.4) rotate(-15deg)}
+  50%{opacity:1;transform:translate(60px,-120px) scale(1.4) rotate(15deg)}
+  100%{opacity:0;transform:translate(120px,-230px) scale(2) rotate(35deg)}
+}
+
+.bigHeart{
+  position:fixed;
+  font-size:60px;
+  z-index:110;
+  pointer-events:none;
+  animation:heartBoom 2.5s ease-out forwards;
+}
+
+@keyframes heartBoom{
+  0%{opacity:1;transform:translate(0,0) scale(.3)}
+  100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.2) rotate(360deg)}
+}
+
+@media(max-width:480px){
+  .card{
+    width:95%;
+    padding:25px 15px;
+    border-radius:28px;
+  }
+
+  .teddy{font-size:85px}
+
+  h1{font-size:23px}
+
+  .name{
+    font-size:21px;
+    height:30px;
+  }
+
+  button{
+    font-size:15px;
+    padding:11px 24px;
+  }
+
+  #message{font-size:19px}
+
+  #smallMsg{font-size:22px}
+
+  .kiss{font-size:42px}
+
+  .bigHeart{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="teddy" id="teddy">🧸</div>
+
+  <h1 id="title">WASH KATBGHINI?</h1>
+
+  <div class="name" id="nameBox">
+    <span id="typed"></span><span class="cursor">|</span>
+  </div>
+
+  <div class="buttons" id="buttonsBox">
+    <button id="yesBtn">AH 💖</button>
+    <button id="noBtn">LA 😭</button>
+  </div>
+
+  <p id="message">
+    SAMIA 💖<br>
+    TANA KANBAGHIK BZZEF 💕<br>
+    KANMOUT 3LIK 😘<br>
+    KANSTANAK DIMA 💋
+  </p>
+
+  <p id="smallMsg">HADI BOSA KBIRA LIK YA SAMIA 😘💋💖</p>
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const message=document.getElementById("message");
+const smallMsg=document.getElementById("smallMsg");
+const typed=document.getElementById("typed");
+const title=document.getElementById("title");
+const nameBox=document.getElementById("nameBox");
+const buttonsBox=document.getElementById("buttonsBox");
+const teddy=document.getElementById("teddy");
+
+const noWords=[
+  "LA 😭","NO 😆","NON 😂","NEIN 😭",
+  "لا 😭","不 😆","いいえ 😂","아니 😭",
+  "NO WAY 💔","TRY AH 💗","مستحيل 😭"
+];
+
+const colors=["#ff2f86","#ff8ac8","#ffd166","#ffffff","#c77dff","#ff006e"];
+const floatIcons=["💗","💕","💖","💘","💝","✨","🌸"];
+
+let text="For Samia 💌";
+let i=0;
+
+function type(){
+  if(i<text.length){
+    typed.textContent+=text[i];
+    i++;
+    setTimeout(type,100);
+  }
+}
+type();
+
+for(let j=0;j<45;j++){
+  const el=document.createElement("div");
+  el.className="float";
+  el.textContent=floatIcons[Math.floor(Math.random()*floatIcons.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(18+Math.random()*24)+"px";
+  el.style.animationDuration=(5+Math.random()*6)+"s";
+  el.style.animationDelay=(Math.random()*5)+"s";
+  document.body.appendChild(el);
+}
+
+yesBtn.onclick=()=>{
+  yesBtn.classList.add("hide");
+  noBtn.classList.add("hide");
+  buttonsBox.classList.add("hide");
+  title.classList.add("hide");
+  nameBox.classList.add("hide");
+
+  teddy.textContent="🧸😘";
+
+  message.classList.add("show");
+  smallMsg.classList.add("show");
+
+  launchConfetti();
+  teddyKiss();
+  bigHearts();
+
+  setInterval(teddyKiss,1200);
+  setInterval(bigHearts,1500);
+};
+
+function moveNo(){
+  const card=document.querySelector(".card");
+  const rect=card.getBoundingClientRect();
+
+  const x=Math.random()*(rect.width-150);
+  const y=Math.random()*80;
+
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+  noBtn.textContent=noWords[Math.floor(Math.random()*noWords.length)];
+  noBtn.classList.add("run");
+
+  setTimeout(()=>noBtn.classList.remove("run"),300);
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+function launchConfetti(){
+  for(let k=0;k<160;k++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    c.style.animationDelay=(Math.random()*0.7)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4200);
+  }
+}
+
+function teddyKiss(){
+  const rect=teddy.getBoundingClientRect();
+  const kiss=document.createElement("div");
+  kiss.className="kiss";
+  kiss.textContent="💋";
+  kiss.style.left=(rect.left+rect.width/2)+"px";
+  kiss.style.top=(rect.top+rect.height/2)+"px";
+  document.body.appendChild(kiss);
+  setTimeout(()=>kiss.remove(),2200);
+}
+
+function bigHearts(){
+  for(let h=0;h<12;h++){
+    const heart=document.createElement("div");
+    heart.className="bigHeart";
+    heart.textContent=["💖","💗","💕","💘"][Math.floor(Math.random()*4)];
+    heart.style.left=(window.innerWidth/2)+"px";
+    heart.style.top=(window.innerHeight/2)+"px";
+    heart.style.setProperty("--x",(Math.random()*700-350)+"px");
+    heart.style.setProperty("--y",(Math.random()*-520-80)+"px");
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2500);
+  }
+}
+</script>
+
+</body>
+</html>
